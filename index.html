@@ -35,6 +35,8 @@
   <header class="top">
     <span class="brand sm">سوا</span>
     <div class="top-right">
+      <button class="btn small" id="theme-btn" type="button" aria-label="الوضع">🌙</button>
+      <span class="pts streak">🔥 <b id="streak">0</b></span>
       <span class="pts"><b id="pts">0</b> نقطة</span>
       <button class="me" id="me-btn" type="button" aria-label="الملف الشخصي"></button>
     </div>
@@ -55,15 +57,23 @@
         <form id="task-form" class="task-form">
           <input id="task-title" placeholder="أضف مهمة للكل…" required maxlength="120">
           <select id="task-cat"></select>
+          <select id="task-type"><option value="once">مرة واحدة</option><option value="daily">متكررة 🔁</option></select>
           <button class="btn primary">إضافة</button>
+          <div id="rec-opts" class="rec-opts" hidden>
+            <span class="muted">تظهر في (من غير اختيار = كل يوم):</span><span id="rec-days" class="days"></span>
+            <label class="muted">مرات اليوم <select id="rec-per"><option>1</option><option>2</option><option>3</option></select></label>
+          </div>
         </form>
         <div id="filters" class="chips"></div>
+        <div class="sub"><span>كل يوم 🔁</span><small id="daily-sum"></small></div>
+        <ul id="daily" class="tasks"></ul>
+        <div class="sub"><span>مهام عادية</span></div>
         <ul id="tasks" class="tasks"></ul>
       </section>
     </div>
 
     <aside class="col-side">
-      <section class="panel"><h2>الترتيب</h2><ol id="board" class="board"></ol></section>
+      <section class="panel"><h2>الترتيب</h2><div id="board-tabs" class="chips"></div><ol id="board" class="board"></ol></section>
       <section class="panel"><h2>آخر الأخبار</h2><ul id="feed" class="feed"></ul></section>
     </aside>
   </main>
@@ -102,6 +112,8 @@
     </div>
   </form>
 </dialog>
+
+<dialog id="view-dialog"><div id="view-body"></div><form method="dialog"><button class="btn ghost">إغلاق</button></form></dialog>
 
 <div id="toasts" aria-live="polite"></div>
 <script type="module" src="js/main.js"></script>
