@@ -39,3 +39,13 @@ export const ago = ms => {
   const m = Math.floor((Date.now() - ms) / 60000);
   return m < 1 ? "دلوقتي" : m < 60 ? `من ${m} دقيقة` : m < 1440 ? `من ${Math.floor(m / 60)} ساعة` : `من ${Math.floor(m / 1440)} يوم`;
 };
+
+// ---- أيام وستريك وأوسمة ----
+export const DAYS = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"]; // الترتيب = Date.getDay()
+export const dayKey = (d = new Date()) => d.toLocaleDateString("en-CA"); // YYYY-MM-DD بتوقيت الجهاز
+export const yesterdayKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+export const liveStreak = u => (u?.lastDay === dayKey() || u?.lastDay === yesterdayKey() ? u.streak || 0 : 0);
+export const badges = u => [
+  [(u.points || 0) >= 100, "💯 100 نقطة"], [(u.points || 0) >= 500, "💎 500 نقطة"],
+  [(u.best || 0) >= 3, "🔥 3 أيام"], [(u.best || 0) >= 7, "⚡ أسبوع متواصل"], [(u.best || 0) >= 30, "👑 شهر كامل"]
+].filter(b => b[0]).map(b => b[1]);
